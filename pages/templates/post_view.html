@@ -18,5 +18,17 @@
          <li>No comment yet.</li>
       {% endfor %}
    </ul>  
- 
+
+ {% comment %} NEW code starts here {% endcomment %}
+<h4>Add a Comment</h4>
+   <form method="post" action="{% url 'post_view' post.pk %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Comment</button>
+</form>
+
+{% if new_comment %}
+    <p class="success-message">Your comment was added successfully!</p>
+{% endif %}
+
 {% endblock %}
